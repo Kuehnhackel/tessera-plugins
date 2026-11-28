@@ -2,7 +2,7 @@
  "format": 1,
  "plugins": {
   "air_quality": {
-   "likes": 3,
+   "likes": 4,
    "rating": 4.4,
    "ratings": 12,
    "homes": 20
@@ -16,8 +16,8 @@
   "bt_proxy": {
    "likes": 2,
    "rating": 4.7,
-   "ratings": 18,
-   "homes": 23
+   "ratings": 19,
+   "homes": 22
   },
   "buienradar": {
    "likes": 6,
@@ -35,7 +35,7 @@
    "likes": 0,
    "rating": null,
    "ratings": 0,
-   "homes": 1
+   "homes": 2
   },
   "creality": {
    "likes": 1,
@@ -44,15 +44,15 @@
    "homes": 2
   },
   "custom_card": {
-   "likes": 29,
+   "likes": 30,
    "rating": 4.7,
    "ratings": 101,
-   "homes": 82
+   "homes": 83
   },
   "dwd_rain": {
    "likes": 5,
-   "rating": 4.1,
-   "ratings": 28,
+   "rating": 4.2,
+   "ratings": 29,
    "homes": 22
   },
   "electricity_price": {
@@ -77,13 +77,13 @@
    "likes": 32,
    "rating": 4.6,
    "ratings": 135,
-   "homes": 75
+   "homes": 76
   },
   "guition_relays": {
    "likes": 6,
    "rating": 5,
    "ratings": 34,
-   "homes": 22
+   "homes": 21
   },
   "ha_task_list": {
    "likes": 0,
@@ -107,7 +107,7 @@
    "likes": 3,
    "rating": 4.3,
    "ratings": 3,
-   "homes": 17
+   "homes": 19
   },
   "ov_departures": {
    "likes": 4,
@@ -125,7 +125,7 @@
    "likes": 5,
    "rating": 4.3,
    "ratings": 6,
-   "homes": 16
+   "homes": 15
   },
   "picture_frame": {
    "likes": 4,
@@ -135,9 +135,9 @@
   },
   "plane_radar": {
    "likes": 1,
-   "rating": 4.8,
-   "ratings": 12,
-   "homes": 13
+   "rating": 4.5,
+   "ratings": 14,
+   "homes": 12
   },
   "pollen": {
    "likes": 2,
@@ -154,14 +154,14 @@
   "screen_camera": {
    "likes": 11,
    "rating": 4.6,
-   "ratings": 38,
-   "homes": 61
+   "ratings": 39,
+   "homes": 63
   },
   "select_buttons": {
    "likes": 1,
    "rating": null,
    "ratings": 0,
-   "homes": 12
+   "homes": 13
   },
   "status_tile": {
    "likes": 9,
@@ -196,8 +196,8 @@
   "thermo_dial": {
    "likes": 11,
    "rating": 4.6,
-   "ratings": 40,
-   "homes": 42
+   "ratings": 41,
+   "homes": 43
   },
   "timers": {
    "likes": 8,
@@ -220,13 +220,13 @@
   "voice_assist": {
    "likes": 15,
    "rating": 4.5,
-   "ratings": 46,
-   "homes": 42
+   "ratings": 47,
+   "homes": 43
   },
   "waste_collection": {
    "likes": 18,
    "rating": 4.5,
-   "ratings": 60,
+   "ratings": 61,
    "homes": 51
   },
   "waste_overview": {
