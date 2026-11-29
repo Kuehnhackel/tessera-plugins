@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-11-27T06:09:14Z",
+ "generated": "2026-11-29T21:50:11Z",
  "plugin_api": "0.29",
  "blocked": [],
  "featured": [
@@ -14091,15 +14091,15 @@
    "label": "community",
    "status": "ok",
    "release": {
-    "version": "0.3.1",
-    "sha": "ffae4c6a80ff1cc0723a276b6e3a82d392a56f6b",
-    "date": "2026-10-31",
-    "tag": "v0.3.1"
+    "version": "0.4.0",
+    "sha": "4ade665a3bd0c9fcdc0fe6c0242168ed021b7785",
+    "date": "2026-11-29",
+    "tag": "v0.4.0"
    },
    "manifest": {
     "id": "thermo_dial",
-    "version": "0.3.1",
-    "api": "0.12",
+    "version": "0.4.0",
+    "api": "0.15",
     "icon": "thermometer",
     "maintainer": "alexcoscia",
     "license": "MIT",
@@ -14111,13 +14111,39 @@
      "esphome": "2026.6.2"
     },
     "boards": "any",
-    "flash_kb": 6,
+    "flash_kb": 14,
     "permissions": {
      "home_assistant_actions": [
       "climate.set_temperature",
       "climate.set_hvac_mode"
+     ],
+     "ha_commands": [
+      "history/history_during_period",
+      "logbook/get_events"
      ]
     },
+    "answers": [
+     {
+      "command": "history/history_during_period",
+      "fields": {
+       "at": {
+        "path": "[*][*].lu",
+        "as": "numbers"
+       },
+       "now": {
+        "path": "[*][*].a.current_temperature",
+        "as": "numbers"
+       },
+       "set": {
+        "path": "[*][*].a.temperature",
+        "as": "numbers"
+       },
+       "first": {
+        "path": "[*][0].s"
+       }
+      }
+     }
+    ],
     "cards": [
      {
       "id": "dial",
@@ -14147,6 +14173,19 @@
        "hvac_modes"
       ],
       "example": "tile_example",
+      "options": [
+       {
+        "id": "heating",
+        "kind": "entity",
+        "domains": [
+         "switch",
+         "binary_sensor",
+         "input_boolean"
+        ],
+        "label": "opt_heating",
+        "hint": "opt_heating_hint"
+       }
+      ],
       "preview": {
        "title": "{name}",
        "value": "{temperature}"
@@ -14173,14 +14212,24 @@
       "m_auto": "Auto",
       "m_heat_cool": "Heat/Cool",
       "m_dry": "Dry",
-      "m_fan_only": "Fan"
+      "m_fan_only": "Fan",
+      "chart_loading": "Loading history...",
+      "chart_error": "History unavailable",
+      "chart_none": "No data in the last 24 hours",
+      "chart_partial": "Chart incomplete",
+      "legend_now": "Actual",
+      "legend_set": "Target",
+      "legend_heat": "Heating",
+      "legend_heat_failed": "Heating n/a"
      },
      "app": {
       "name": "Thermo dial",
       "summary": "A dial you drag to set a thermostat, like Home Assistant's own.",
       "tile_name": "Thermo dial",
       "card_name": "Thermo dial",
-      "tile_example": "Living room 21.0°"
+      "tile_example": "Living room 21.0°",
+      "opt_heating": "Heating signal",
+      "opt_heating_hint": "On while heating: shades those hours on the chart."
      }
     },
     "it": {
@@ -14201,22 +14250,32 @@
       "m_auto": "Auto",
       "m_heat_cool": "Caldo/Freddo",
       "m_dry": "Secco",
-      "m_fan_only": "Ventola"
+      "m_fan_only": "Ventola",
+      "chart_loading": "Carico lo storico...",
+      "chart_error": "Storico non disponibile",
+      "chart_none": "Nessun dato nelle ultime 24 ore",
+      "chart_partial": "Grafico incompleto",
+      "legend_now": "Reale",
+      "legend_set": "Impostata",
+      "legend_heat": "Riscaldamento",
+      "legend_heat_failed": "Riscald. n.d."
      },
      "app": {
       "name": "Quadrante termostato",
       "summary": "Un quadrante da trascinare per impostare un termostato, come quello di Home Assistant.",
       "tile_name": "Quadrante termostato",
       "card_name": "Quadrante termostato",
-      "tile_example": "Soggiorno 21,0°"
+      "tile_example": "Soggiorno 21,0°",
+      "opt_heating": "Segnale riscaldamento",
+      "opt_heating_hint": "Acceso quando scalda: colora le fasce nel grafico."
      }
     }
    },
    "readme": {
-    "en": "# Thermo dial\n\nA tile for a climate entity with the target large, and keys to step it and change its mode. A tap on the tile opens\na card with a dial you drag, like Home Assistant's thermostat card.\n\n## Set up\n\n1. In Tessera, open **Plugins**, choose **Thermo dial** and tick your screens. Each screen builds once.\n2. In Layout, place the **Thermo dial** tile from 1x2 up (the keys sit at the bottom).\n3. Choose the `climate.*` entity in the tile's inspector.\n4. Make sure the screen may perform Home Assistant actions. Tessera turns this on for a screen it added to Home Assistant;\n   for a screen added by hand, tick **Allow the device to perform Home Assistant actions** in the ESPHome integration's\n   options for that device.\n\n## What it shows\n\n- The tile: the name, the target as a number in the middle, and the keys - , mode and + below. The mode key shows only\n  when the entity offers two modes or more.\n- A tap on the tile, anywhere but a key, opens the card: the dial with the target large in the middle, \"Now 19.8°\"\n  and what the thermostat is doing under it. The ring is amber while heating, blue while cooling and grey when idle or\n  off.\n\n## Good to know\n\n- Dragging the dial changes the number only; Home Assistant gets one `climate.set_temperature` when you let go. The\n  - and + keys send one after 600 ms without another tap.\n- If Home Assistant does not report the new target within 5 seconds, the number goes back to the real one.\n- Range and step come from the entity (`min_temp`, `max_temp`, `target_temp_step`).\n- An unavailable thermostat shows a dash, and its keys and dial do nothing.\n\n## Boards\n\nTried on a real screen: the Waveshare ESP32-S3-Touch-LCD-7B (7 inch, 1024x600), with a real `climate` entity: the\nkeys, the card and dragging its dial. Drawn by the plugin bench on the CYD, a 4-inch Guition, a 4.3-inch Waveshare and a\n10-inch Guition P4, light and dark.\n"
+    "en": "# Thermo dial\n\nA tile for a climate entity with the target large, and keys to step it and change its mode. A tap on the tile opens\na card with a dial you drag, like Home Assistant's thermostat card.\n\n## Set up\n\n1. In Tessera, open **Plugins**, choose **Thermo dial** and tick your screens. Each screen builds once.\n2. In Layout, place the **Thermo dial** tile from 1x2 up (the keys sit at the bottom).\n3. Choose the `climate.*` entity in the tile's inspector.\n4. Make sure the screen may perform Home Assistant actions. Tessera turns this on for a screen it added to Home Assistant;\n   for a screen added by hand, tick **Allow the device to perform Home Assistant actions** in the ESPHome integration's\n   options for that device.\n\n## What it shows\n\n- The tile: the name, the target as a number in the middle, and the keys - , mode and + below. The mode key shows only\n  when the entity offers two modes or more.\n- A tap on the tile, anywhere but a key, opens the card: the dial with the target large in the middle, \"Now 19.8°\"\n  and what the thermostat is doing under it. The ring is amber while heating, blue while cooling and grey when idle or\n  off.\n\n## The chart\n\nThe chart key on the card (a small line chart, top right) shows the last 24 hours; the back key returns to the dial.\n\n- **Actual** is the thermostat's `current_temperature`, **Target** its `temperature`, both as stepped lines. A break in a\n  line means Home Assistant had no value then (a range thermostat has no single target, so no target line).\n- **Heating** shades the hours the tile's **Heating signal** was on. Choose it in the tile's inspector: a switch, binary\n  sensor or input boolean that is on while the heating runs, such as the boiler's switch. It shows what that entity did,\n  not the thermostat's `hvac_action`. Without it there is no band. When its history cannot be read in full, the legend\n  says so and no band is drawn.\n- The data is asked when the chart opens (and again when it is opened more than a minute later). It does not move by\n  itself while it is open.\n- It needs Home Assistant's recorder, and the logbook for the heating signal.\n\n### What it may read\n\nThe chart asks Home Assistant through the Tessera app, with two commands named in the manifest:\n`history/history_during_period` and `logbook/get_events`. The permission is for the command, not for one entity; the\nplugin asks them only for the tile's thermostat and its heating signal.\n\n## Good to know\n\n- Dragging the dial changes the number only; Home Assistant gets one `climate.set_temperature` when you let go. The\n  - and + keys send one after 600 ms without another tap.\n- If Home Assistant does not report the new target within 5 seconds, the number goes back to the real one.\n- Range and step come from the entity (`min_temp`, `max_temp`, `target_temp_step`).\n- An unavailable thermostat shows a dash, and its keys and dial do nothing.\n\n## Boards\n\nTried on a real screen: the Waveshare ESP32-S3-Touch-LCD-7B (7 inch, 1024x600), with a real `climate` entity: the\nkeys, the card and dragging its dial. Drawn by the plugin bench on the CYD, a 4-inch Guition, a 4.3-inch Waveshare and a\n10-inch Guition P4, light and dark.\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 0.3.1\n- A tile two or more cells wide and one high (2x1) shows the - key at the left and the + key at the right, with the\n  number between them and under it the temperature now and the state's icon. The name stays above the number only when\n  there is room for it.\n- The number, the temperature now and the icon take a colour while the thermostat works: Home Assistant's amber when\n  it heats, the screen's blue when it cools. Idle, off and unavailable keep the usual colours.\n\n## 0.3.0\n- A tile one cell wide and two or more high (1x2, 1x3) shows the - and + keys at the bottom, under the words; the mode\n  key still needs two cells in width.\n- Under the number every tile that has room shows the temperature now and the state's icon (flame, snowflake, power,\n  and zzz when idle). The card uses the same icons.\n\n## 0.2.1\n- Builds on Tessera 0.4.91 and later (plugin API 0.24), which took away the key and value form of `tessera::action`:\n  the target and the mode go as a JSON object, the temperature as a number. The manifest names plugin API 0.12, which\n  brought those fields.\n- README: a new step in \"Set up\" says the screen must be allowed to perform Home Assistant actions.\n\n## 0.2.0\n- The dial now lives on a card that a tap on the tile opens, so the screen keeps its drags (`on_step`). The tile shows the\n  target and the temperature now, with the - and + keys and the mode key.\n- The number is centred on the tile.\n- The keys answer `on_tap` and `tap_point()`, so they have the screen's touch filter, not an LVGL event of their own.\n## 0.1.0\n- First version: a dial tile for a climate entity.\n"
+    "en": "# Changelog\n\n## 0.4.0\n- The card has a chart key, a small line chart in the top right corner. It shows the last 24 hours: the temperature\n  and the target as stepped lines, and the hours the heating was on as a shaded band. Back returns to the dial.\n- A new tile option, Heating signal: the entity that is on while the heating runs (a switch, a binary sensor or an input\n  boolean). Without it the chart has the two lines only.\n- New permissions, asked only when the chart opens: `history/history_during_period` and `logbook/get_events`. Builds on\n  plugin API 0.15.\n\n## 0.3.1\n- A tile two or more cells wide and one high (2x1) shows the - key at the left and the + key at the right, with the\n  number between them and under it the temperature now and the state's icon. The name stays above the number only when\n  there is room for it.\n- The number, the temperature now and the icon take a colour while the thermostat works: Home Assistant's amber when\n  it heats, the screen's blue when it cools. Idle, off and unavailable keep the usual colours.\n\n## 0.3.0\n- A tile one cell wide and two or more high (1x2, 1x3) shows the - and + keys at the bottom, under the words; the mode\n  key still needs two cells in width.\n- Under the number every tile that has room shows the temperature now and the state's icon (flame, snowflake, power,\n  and zzz when idle). The card uses the same icons.\n\n## 0.2.1\n- Builds on Tessera 0.4.91 and later (plugin API 0.24), which took away the key and value form of `tessera::action`:\n  the target and the mode go as a JSON object, the temperature as a number. The manifest names plugin API 0.12, which\n  brought those fields.\n- README: a new step in \"Set up\" says the screen must be allowed to perform Home Assistant actions.\n\n## 0.2.0\n- The dial now lives on a card that a tap on the tile opens, so the screen keeps its drags (`on_step`). The tile shows the\n  target and the temperature now, with the - and + keys and the mode key.\n- The number is centred on the tile.\n- The keys answer `on_tap` and `tap_point()`, so they have the screen's touch filter, not an LVGL event of their own.\n## 0.1.0\n- First version: a dial tile for a climate entity.\n"
    },
    "image": "store.png"
   },
