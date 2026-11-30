@@ -86,7 +86,9 @@ SC202CS's colour tuning, are the table in `components/screen_camera/sensors.py`:
 drives is a row there. What a sensor's driver can do beyond its format, a slower frame rate while the camera only senses
 and a mode over its whole field of view, it tells the camera through `components/esp_video_camera/camera_sensor.h`,
 whichever board it is on. The video is `components/screen_video`: the frame path and Espressif's esp_h264 in
-`video_encoder.cpp`, the RTSP server in `rtsp_server.cpp`, the microphone as Opus in `opus_sound.cpp`.
+`video_encoder.cpp`, the RTSP server in `rtsp_server.cpp`, the microphone as Opus in `opus_sound.cpp`. The server has
+three places; who takes one and when one comes free (a viewer not heard from for the session's time-out, or one that
+stopped reading) is `viewer_room.h`, which `tests/test_viewer_room.cpp` checks on a PC.
 The OmniVision OV02C10 of the Guition screens, which Espressif's camera library has no driver for, is a component of its
 own beside it, `components/ov02c10`: the sensor driver and its image tuning (one for rev3 chips, one for older ones),
 with a NOTICE that says where they come from. The SmartSens SC202CS (SC2356) of the Tab5 and the reTerminal has a small

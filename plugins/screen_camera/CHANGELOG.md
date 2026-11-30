@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.4 - 2026-11-30
+- **The camera starts again on a screen built with ESPHome 2026.11.** On that ESPHome the camera did not start at
+  all: no picture and no video in Home Assistant, no tile of the camera, and light level and motion saw nothing. The
+  video's sound still came, so Home Assistant kept trying. Nothing to set: update the plugin and the camera works as
+  before. A screen built with an older ESPHome is not affected and changes nothing.
+- **A viewer that went away no longer keeps its place.** The video has three places. A viewer that left without
+  closing its connection, which Home Assistant does when it gives a stream up, kept its place for good: after three
+  of those every new viewer was refused ("3 watch already") and the camera's green dot stayed on with nobody watching,
+  until the screen restarted. Now a place comes free when nothing was heard from its viewer for 75 seconds, or when
+  its connection took nothing for 15 seconds. Whoever really watches keeps their place, however long.
+- When a viewer is refused, the screen's log says how long ago each of the three was last heard from.
+
 ## 0.7.3 - 2026-11-22
 - **Motion wakes the screen turns light level and motion on as well.** On its own it did nothing, because motion is
   only measured while light level and motion are on, and nothing said so. Turning light level and motion off turns

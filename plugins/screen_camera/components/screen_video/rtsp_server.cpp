@@ -77,6 +77,44 @@ bool ScreenVideo::unsent_first_(Viewer &v) {
   return true;
 }
 
+// Whether a viewer's connection has room for a picture or a report now, and since when it has none: what says a viewer
+// stopped reading (viewer_room.h). Nothing is sent to a connection without room but the sound, which never waits.
+bool ScreenVideo::room_(Viewer &v) {
+  const bool room = unsent_first_(v) && writable_(v.fd);
+  if (v.fd < 0) return false;  // its unsent sound could not go: the viewer is gone
+  if (room) {
+    v.full = false;
+  } else if (!v.full) {
+    v.full = true;
+    v.full_since = millis();
+  }
+  return room;
+}
+
+// The places that come free by themselves (viewer_room.h): a connection that never played, a viewer nothing was heard
+// from for the session's time-out, a viewer whose connection took nothing for long.
+void ScreenVideo::let_go_() {
+  const uint32_t now = millis();
+  for (auto &v : viewers_) {
+    if (v.fd < 0) continue;
+    switch (viewer_room::leaves({true, v.playing, v.silent_since, v.full, v.full_since}, now)) {
+      case viewer_room::Leaves::NO:
+        continue;
+      case viewer_room::Leaves::NEVER_PLAYED:
+        break;
+      case viewer_room::Leaves::UNHEARD:
+        ESP_LOGW(TAG, "A viewer's place comes free: nothing was heard from it for %u s (it sent no keep-alive)",
+                 (unsigned) ((now - v.silent_since) / 1000));
+        break;
+      case viewer_room::Leaves::STOPPED_READING:
+        ESP_LOGW(TAG, "A viewer's place comes free: its connection took nothing for %u s (it stopped reading)",
+                 (unsigned) ((now - v.full_since) / 1000));
+        break;
+    }
+    drop_(v);
+  }
+}
+
 bool ScreenVideo::writable_(int fd) {
   fd_set writable;
   FD_ZERO(&writable);
@@ -150,8 +188,7 @@ void ScreenVideo::serve_() {
         if (v.fd >= 0 && FD_ISSET(v.fd, &readable)) read_(v);
     }
     const uint32_t now = millis();
-    for (auto &v : viewers_)
-      if (v.fd >= 0 && !v.playing && now - v.silent_since > 30000) drop_(v);
+    let_go_();
     if (!anyone_playing_()) {
       if (out_ != nullptr && now - rested_since_ > REST_MS) give_room_();
       continue;
@@ -184,7 +221,8 @@ void ScreenVideo::serve_() {
         const bool idr = has_idr(slot.data, slot.length);
         for (auto &v : viewers_) {
           if (v.fd < 0 || !v.playing) continue;
-          if (!unsent_first_(v) || !writable_(v.fd)) {
+          if (!room_(v)) {
+            if (v.fd < 0) continue;
             if (!v.left_behind) want_idr_ = true;
             v.left_behind = true;
             behind_++;
@@ -205,10 +243,13 @@ void ScreenVideo::serve_() {
 #ifdef USE_SCREEN_VIDEO_SOUND
     if (wants_sound_.load()) send_sound_();
 #endif
-    // Sender reports every second on both tracks: what a viewer lines picture and sound up by.
+    // Sender reports every second on both tracks: what a viewer lines picture and sound up by. Only to a connection
+    // with room: a report waited in send() for a full one, two seconds for every viewer, each second again. This is
+    // also where a connection's room is looked at when no picture goes (room_).
     for (auto &v : viewers_) {
       if (v.fd < 0 || !v.playing || now - v.reports_at < 1000) continue;
       v.reports_at = now;
+      if (!room_(v)) continue;
       if (!send_reports_(v)) drop_(v);
     }
   }
@@ -229,7 +270,14 @@ void ScreenVideo::accept_(int listener) {
   for (int i = 0; i < MAX_VIEWERS; ++i) places[i] = {viewers_[i].fd >= 0, viewers_[i].playing, viewers_[i].silent_since};
   const int at = viewer_room::place_for(places, MAX_VIEWERS, millis());
   if (at == viewer_room::NONE) {
-    ESP_LOGW(TAG, "A viewer was refused: %d watch already", MAX_VIEWERS);
+    // Who holds the places, for whoever reads the log: how long ago each one last said something.
+    const uint32_t now = millis();
+    std::string heard;
+    for (const auto &v : viewers_) {
+      if (!heard.empty()) heard += ", ";
+      heard += std::to_string((now - v.silent_since) / 1000) + " s";
+    }
+    ESP_LOGW(TAG, "A viewer was refused: %d watch already (last heard from %s ago)", MAX_VIEWERS, heard.c_str());
     close(fd);
     return;
   }
@@ -367,7 +415,8 @@ bool ScreenVideo::request_(Viewer &v, const std::string &request) {
         v.video_channel = channel;
       }
       reply += "Transport: RTP/AVP/TCP;unicast;interleaved=" + std::to_string(channel) + "-" +
-               std::to_string(channel + 1) + "\r\nSession: 54455353;timeout=60\r\n";
+               std::to_string(channel + 1) + "\r\nSession: 54455353;timeout=" + std::to_string(viewer_room::SESSION_S) +
+               "\r\n";
     }
   } else if (method == "PLAY") {
     reply += "Session: 54455353\r\nRange: npt=0.000-\r\n";
@@ -386,6 +435,7 @@ bool ScreenVideo::request_(Viewer &v, const std::string &request) {
     if (first && !take_room_()) return false;
     v.playing = true;
     v.reports_at = 0;
+    v.full = false;
     if (first) {
       int stale;
       while (xQueueReceive(ready_, &stale, 0) == pdTRUE) {

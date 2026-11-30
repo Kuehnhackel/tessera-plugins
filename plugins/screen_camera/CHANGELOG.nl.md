@@ -1,5 +1,19 @@
 # Wijzigingen
 
+## 0.7.4 - 2026-11-30
+- **De camera start weer op een scherm dat met ESPHome 2026.11 is gebouwd.** Op die ESPHome startte de camera
+  helemaal niet: geen beeld en geen video in Home Assistant, geen tegel van de camera, en lichtniveau en beweging
+  zagen niets. Het geluid van de video kwam nog wel, dus Home Assistant bleef het proberen. Niets in te stellen: werk
+  de plugin bij en de camera werkt als voorheen. Een scherm dat met een oudere ESPHome is gebouwd had dit niet, en
+  daar verandert niets.
+- **Een kijker die wegging houdt zijn plaats niet meer bezet.** De video heeft drie plaatsen. Een kijker die wegging
+  zonder zijn verbinding te sluiten, wat Home Assistant doet als het een stream opgeeft, hield zijn plaats voorgoed:
+  na drie daarvan werd elke nieuwe kijker geweigerd ("3 watch already") en bleef de groene stip van de camera aan
+  terwijl niemand keek, tot het scherm opnieuw startte. Nu komt een plaats vrij als er 75 seconden niets van de kijker
+  is gehoord, of als zijn verbinding 15 seconden niets aannam. Wie echt kijkt houdt zijn plaats, hoe lang ook.
+- Wordt een kijker geweigerd, dan staat in het log van het scherm hoe lang geleden elk van de drie voor het laatst
+  iets liet horen.
+
 ## 0.7.3 - 2026-11-22
 - **Beweging wekt het scherm zet lichtniveau en beweging mee aan.** Op zichzelf deed het niets, omdat beweging alleen
   wordt gemeten terwijl lichtniveau en beweging aanstaan, en niets dat zei. Lichtniveau en beweging uitzetten zet het

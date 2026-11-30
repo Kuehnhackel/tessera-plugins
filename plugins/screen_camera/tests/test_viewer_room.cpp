@@ -1,6 +1,8 @@
 // clang++ -std=c++17 -Wall -Wextra -Werror -I components tests/test_viewer_room.cpp -o /tmp/test_viewer_room && /tmp/test_viewer_room
 // (from plugins/screen_camera). Which place a new viewer of the video takes (components/screen_video/viewer_room.h):
 // a free one, else the one of the connection that does not play and has been silent longest, never a viewer's who plays.
+// And when a place comes free by itself (leaves): a connection that never played, a viewer nothing was heard from for
+// the session's time-out, a viewer whose connection took nothing for long; never a viewer that reads and answers.
 #include <cstdio>
 
 #include "screen_video/viewer_room.h"
@@ -42,7 +44,60 @@ int main() {
   // A free place always comes before pushing an idle connection out.
   places[1] = Place{};
   expect(place_for(places, 3, 200), 1, "a free place before an idle one");
+
+  // ---- A place that comes free by itself ----
+  auto why = [](const Place &place, uint32_t now) { return static_cast<int>(leaves(place, now)); };
+  const int NO = static_cast<int>(Leaves::NO), NEVER_PLAYED = static_cast<int>(Leaves::NEVER_PLAYED),
+            UNHEARD = static_cast<int>(Leaves::UNHEARD), STOPPED_READING = static_cast<int>(Leaves::STOPPED_READING);
+  expect(why(Place{}, 500000), NO, "a free place has nobody to let go");
+  // A connection that only asked: 30 s, as before.
+  expect(why({true, false, 1000}, 1000 + IDLE_MS), NO, "asked 30 s ago: still there");
+  expect(why({true, false, 1000}, 1001 + IDLE_MS), NEVER_PLAYED, "asked more than 30 s ago and never played: gone");
+  // A viewer that plays and keeps its session alive (go2rtc every 25 s, ffmpeg's RTCP every 5 s): never, however long
+  // it watches.
+  for (uint32_t t = 0, heard = 0; t < 3600000; t += 1000) {
+    if (t - heard >= 25000) heard = t;
+    if (why({true, true, heard}, t) != NO) {
+      printf("FAIL a viewer with a keep-alive every 25 s was let go after %u s\n", t / 1000);
+      ++failures;
+      break;
+    }
+  }
+  // One that keeps it alive only just within the session's time-out stays too.
+  expect(why({true, true, 1000}, 1000 + SESSION_S * 1000), NO, "heard a whole time-out ago: still there");
+  expect(why({true, true, 1000}, 1000 + UNHEARD_MS), NO, "heard the time-out and a quarter ago: still there");
+  // Home Assistant's go2rtc gave a connection up and left it open: nothing is heard from it again.
+  expect(why({true, true, 1000}, 1001 + UNHEARD_MS), UNHEARD, "nothing heard for longer: its place comes free");
+  // Three of those hold every place; a newcomer is refused until the first comes free, and then gets in.
+  places[0] = {true, true, 0};
+  places[1] = {true, true, 5000};
+  places[2] = {true, true, 10000};
+  expect(place_for(places, 3, 20000), NONE, "three abandoned viewers: refused at first");
+  int freed = 0;
+  for (auto &place : places)
+    if (leaves(place, UNHEARD_MS + 1) != Leaves::NO) {
+      place = Place{};
+      ++freed;
+    }
+  expect(freed, 1, "the one unheard longest is let go first");
+  expect(place_for(places, 3, UNHEARD_MS + 1), 0, "and the newcomer takes its place");
+  // A connection without room: a slow viewer's drains in between and it stays; one that took nothing for long goes,
+  // though it was heard a moment ago (its last receiver report may still have come).
+  Place slow = {true, true, 100000, true, 100000};
+  expect(why(slow, 100000 + FULL_MS), NO, "full for 15 s: still there");
+  expect(why(slow, 100001 + FULL_MS), STOPPED_READING, "full for longer: it stopped reading");
+  slow.full = false;  // it had room again in between
+  expect(why(slow, 100001 + FULL_MS), NO, "a connection with room again keeps its place");
+  slow.silent_since = 100000 + FULL_MS;
+  expect(why(slow, 100001 + 2 * FULL_MS), NO, "and so does one heard in between");
+  // A connection that does not play is never judged by its room.
+  expect(why({true, false, 100000, true, 0}, 100001 + FULL_MS), NO, "one that only asked: by its silence alone");
+  // Across the clock's wrap.
+  expect(why({true, true, 0xFFFFFF00u}, 0xFFFFFF00u + UNHEARD_MS), NO, "across the wrap: still there");
+  expect(why({true, true, 0xFFFFFF00u}, 0xFFFFFF00u + UNHEARD_MS + 1), UNHEARD, "across the wrap: gone");
+  expect(why({true, true, 100, true, 0xFFFFFF00u}, 0xFFFFFF00u + FULL_MS + 1), STOPPED_READING, "full across the wrap");
   if (failures) return 1;
-  printf("PASS: a new viewer takes a free place, else the idle connection silent longest, never one that plays\n");
+  printf("PASS: a new viewer takes a free place, else the idle connection silent longest, never one that plays; a place "
+         "comes free when its viewer was not heard for the session's time-out or stopped reading\n");
   return 0;
 }
