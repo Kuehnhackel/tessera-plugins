@@ -175,7 +175,10 @@ async def to_code(config):
     add_idf_component(name="espressif/esp_video", ref="2.4.1")
     # Tessera: on ESP-IDF 5.5.6 and later esp_video 2.4.1's call that opens the MIPI-CSI controller is refused and the
     # camera never starts; csi_input_format.cpp stands in front of that one call and says why.
+    # The second flag has the linker take that file out of the firmware's own library: nothing else names it, and
+    # without it esp_video's call found no stand-in ("undefined reference to __wrap_esp_cam_new_csi_ctlr").
     cg.add_build_flag("-Wl,--wrap=esp_cam_new_csi_ctlr")
+    cg.add_build_flag("-Wl,--undefined=__wrap_esp_cam_new_csi_ctlr")
     # Tessera: the empty esp_h264 a JPEG-only build takes instead of the encoder is the component esp_h264_placeholder
     # (Screen camera's plugin.yaml), so that the video's build, which goes without it, gets a clean build folder.
     if config[CONF_ENABLE_UVC]:
