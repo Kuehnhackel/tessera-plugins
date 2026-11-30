@@ -11,7 +11,7 @@
    "likes": 0,
    "rating": 4.3,
    "ratings": 3,
-   "homes": 13
+   "homes": 14
   },
   "bt_proxy": {
    "likes": 2,
@@ -35,7 +35,7 @@
    "likes": 0,
    "rating": null,
    "ratings": 0,
-   "homes": 2
+   "homes": 3
   },
   "creality": {
    "likes": 1,
@@ -76,7 +76,7 @@
   "flip_clock": {
    "likes": 35,
    "rating": 4.6,
-   "ratings": 138,
+   "ratings": 139,
    "homes": 77
   },
   "guition_relays": {
@@ -95,7 +95,7 @@
    "likes": 0,
    "rating": null,
    "ratings": 0,
-   "homes": 4
+   "homes": 5
   },
   "new_music": {
    "likes": 8,
@@ -105,9 +105,9 @@
   },
   "ora": {
    "likes": 4,
-   "rating": 4.3,
-   "ratings": 4,
-   "homes": 22
+   "rating": 4.4,
+   "ratings": 5,
+   "homes": 23
   },
   "ov_departures": {
    "likes": 4,
@@ -135,8 +135,8 @@
   },
   "plane_radar": {
    "likes": 1,
-   "rating": 4.5,
-   "ratings": 15,
+   "rating": 4.4,
+   "ratings": 16,
    "homes": 14
   },
   "pollen": {
@@ -167,7 +167,7 @@
    "likes": 12,
    "rating": 4.6,
    "ratings": 55,
-   "homes": 56
+   "homes": 57
   },
   "sweden_public_transport": {
    "likes": 0,
@@ -189,15 +189,15 @@
   },
   "tap_sound": {
    "likes": 2,
-   "rating": 4.6,
-   "ratings": 14,
+   "rating": 4.5,
+   "ratings": 15,
    "homes": 20
   },
   "thermo_dial": {
    "likes": 11,
    "rating": 4.6,
    "ratings": 42,
-   "homes": 45
+   "homes": 44
   },
   "timers": {
    "likes": 8,
@@ -214,8 +214,8 @@
   "vinyl_deck": {
    "likes": 3,
    "rating": 4.9,
-   "ratings": 8,
-   "homes": 19
+   "ratings": 9,
+   "homes": 20
   },
   "voice_assist": {
    "likes": 16,
