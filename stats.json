@@ -47,12 +47,12 @@
    "likes": 32,
    "rating": 4.7,
    "ratings": 107,
-   "homes": 86
+   "homes": 87
   },
   "dwd_rain": {
    "likes": 6,
-   "rating": 4.2,
-   "ratings": 31,
+   "rating": 4.1,
+   "ratings": 32,
    "homes": 22
   },
   "electricity_price": {
@@ -65,19 +65,19 @@
    "likes": 5,
    "rating": 4.8,
    "ratings": 4,
-   "homes": 5
+   "homes": 6
   },
   "energy_flow": {
    "likes": 22,
    "rating": 4.5,
    "ratings": 30,
-   "homes": 36
+   "homes": 37
   },
   "flip_clock": {
    "likes": 35,
    "rating": 4.6,
    "ratings": 140,
-   "homes": 79
+   "homes": 81
   },
   "guition_relays": {
    "likes": 6,
@@ -152,10 +152,10 @@
    "homes": 3
   },
   "screen_camera": {
-   "likes": 12,
+   "likes": 13,
    "rating": 4.7,
-   "ratings": 46,
-   "homes": 62
+   "ratings": 47,
+   "homes": 63
   },
   "select_buttons": {
    "likes": 2,
@@ -226,7 +226,7 @@
   "waste_collection": {
    "likes": 19,
    "rating": 4.5,
-   "ratings": 64,
+   "ratings": 65,
    "homes": 53
   },
   "waste_overview": {
@@ -243,8 +243,8 @@
   },
   "weather_warnings": {
    "likes": 1,
-   "rating": 4.6,
-   "ratings": 9,
+   "rating": 4.4,
+   "ratings": 10,
    "homes": 7
   },
   "wifi_qr": {

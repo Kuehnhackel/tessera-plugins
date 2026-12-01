@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-11-30T07:44:30Z",
+ "generated": "2026-12-01T12:34:46Z",
  "plugin_api": "0.29",
  "blocked": [],
  "featured": [
@@ -7331,14 +7331,14 @@
    "label": "community",
    "status": "ok",
    "release": {
-    "version": "2.0.0",
-    "sha": "14af4a01f74d49a369359dc3eac8a118d751c513",
-    "date": "2026-11-18",
-    "tag": "2.0.0"
+    "version": "2.1.2",
+    "sha": "6c001519c88036bacdd326d45773236c9f45e5f7",
+    "date": "2026-12-01",
+    "tag": "2.1.2"
    },
    "manifest": {
     "id": "energy_flow",
-    "version": "2.0.0",
+    "version": "2.1.2",
     "api": "0.15",
     "icon": "solar-power",
     "maintainer": "hflocki",
@@ -7360,9 +7360,9 @@
       "icon": "solar-power",
       "sizes": {
        "min": "1x1",
-       "max": "6x3"
+       "max": "6x4"
       },
-      "memory": 1400,
+      "memory": 1500,
       "example": "tile_example",
       "options": [
        {
@@ -7457,6 +7457,37 @@
         "hint": "opt_forecast_hint"
        },
        {
+        "id": "battery",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "attributes": [
+         "unit_of_measurement"
+        ],
+        "label": "opt_battery",
+        "hint": "opt_battery_hint"
+       },
+       {
+        "id": "battery_invert",
+        "kind": "toggle",
+        "default": false,
+        "label": "battery_invert",
+        "hint": "battery_invert_hint"
+       },
+       {
+        "id": "battery_soc",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "attributes": [
+         "unit_of_measurement"
+        ],
+        "label": "opt_battery_soc",
+        "hint": "opt_battery_soc_hint"
+       },
+       {
         "id": "today",
         "kind": "toggle",
         "default": true,
@@ -7501,7 +7532,15 @@
       "row_forecast": "Prognose heute",
       "row_grid_today": "Netzbezug heute",
       "no_value": "Kein Wert vom Netz-Sensor",
-      "not_power": "Netz-Sensor zählt kWh: einen in W wählen"
+      "not_power": "Netz-Sensor zählt kWh: einen in W wählen",
+      "battery": "Akku",
+      "bat_out": "gibt {v}",
+      "bat_in": "lädt {v}",
+      "bat_idle": "Ruhe",
+      "row_battery": "Akku",
+      "row_bat_out": "Akku gibt ab",
+      "row_bat_in": "Akku lädt",
+      "row_soc": "Akkustand"
      },
      "app": {
       "name": "Energiefluss",
@@ -7526,7 +7565,13 @@
       "opt_grid_today": "Netzbezug heute",
       "opt_grid_today_hint": "Heute aus dem Netz bezogene Energie in kWh. Darf leer bleiben.",
       "opt_forecast": "Prognose heute",
-      "opt_forecast_hint": "Solarprognose für heute in kWh, z. B. von Forecast.Solar. Darf leer bleiben."
+      "opt_forecast_hint": "Solarprognose für heute in kWh, z. B. von Forecast.Solar. Darf leer bleiben.",
+      "opt_battery": "Akku-Leistung",
+      "opt_battery_hint": "Die Leistung des Akkus jetzt in W oder kW: positiv beim Entladen, negativ beim Laden. Darf leer bleiben.",
+      "battery_invert": "Akku umkehren",
+      "battery_invert_hint": "Für einen Akku-Sensor, der Laden als positiv zählt.",
+      "opt_battery_soc": "Akkustand",
+      "opt_battery_soc_hint": "Der Ladestand des Akkus in %. Darf leer bleiben."
      }
     },
     "en": {
@@ -7555,7 +7600,15 @@
       "row_forecast": "Forecast today",
       "row_grid_today": "From the grid today",
       "no_value": "No value from the grid sensor",
-      "not_power": "Grid sensor counts kWh: choose one in W"
+      "not_power": "Grid sensor counts kWh: choose one in W",
+      "battery": "Battery",
+      "bat_out": "gives {v}",
+      "bat_in": "charging {v}",
+      "bat_idle": "idle",
+      "row_battery": "Battery",
+      "row_bat_out": "Battery gives",
+      "row_bat_in": "Battery charging",
+      "row_soc": "Battery charge"
      },
      "app": {
       "name": "Energy flow",
@@ -7580,15 +7633,21 @@
       "opt_grid_today": "Grid today",
       "opt_grid_today_hint": "Today's energy from the grid in kWh. May stay empty.",
       "opt_forecast": "Forecast today",
-      "opt_forecast_hint": "Today's solar forecast in kWh, such as Forecast.Solar's. May stay empty."
+      "opt_forecast_hint": "Today's solar forecast in kWh, such as Forecast.Solar's. May stay empty.",
+      "opt_battery": "Battery power",
+      "opt_battery_hint": "The battery's power now in W or kW: positive while it discharges, negative while it charges. May stay empty.",
+      "battery_invert": "Invert the battery",
+      "battery_invert_hint": "For a battery sensor that counts charging as positive.",
+      "opt_battery_soc": "Battery charge",
+      "opt_battery_soc_hint": "The battery's state of charge in %. May stay empty."
      }
     }
    },
    "readme": {
-    "en": "# Energy flow\n\nElectricity at home with solar panels on one tile, in the spirit of Home Assistant's energy dashboard.\n\n**The tile** shows the sun, the house and the grid side by side: what the panels make now, what the house uses, and\nwhat comes from the grid or goes back to it. Arrows show where the power flows; a circle takes its colour while power\nflows there (amber for the sun, blue for power from the grid, green for power to it). Under them, when there is room:\n\n- a bar of the house's use, amber as far as the sun covers it, blue for the rest (\"Solar covers 46 %\");\n- the day so far (\"Today: solar 3.4 kWh · from the grid 5.2 kWh\");\n- what the panels made against today's forecast, as a bar.\n\nIt fits any size from 1 x 1 to 6 x 3: on a narrow tile it shows the grid and, under it, the sun. Each part shows\nonly while there is room for it and a sensor for it. **A tap** opens a card: at the left the flow as in Home Assistant's energy card, the sun above, the grid and the\nhouse below, joined by lines that take their colour and a dot where power flows; at the right every chosen sensor in\na row of its own (grid, solar, house, coverage, solar today, forecast with how much of it is made, grid today).\n\n## Set up\n\n1. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen and build it once.\n2. In **Layout**, place the **Energy** tile and choose its sensors in the tile's settings:\n   - **Grid power** (needed): your meter's power now in W or kW, positive while power comes from the grid and\n     negative while it goes back. A meter that counts the other way round: switch on **Invert the grid**. A kWh\n     counter does not work here; the tile says so.\n   - **Solar power**: what the panels make now.\n   - **House power**: what the house uses now, if you have such a sensor. Without it the house is grid + solar.\n   - **Solar coverage**: a sensor in % if you have one; without it the share is worked out from solar and the house.\n   - **Solar today**, **Grid today**: today's energy in kWh, for the day so far.\n   - **Forecast today**: today's solar forecast in kWh (Forecast.Solar, Solcast).\n\n   Leave empty what you do not have. Another choice needs no new build: the tile shows it at once.\n\n## Good to know\n\n- Without a **House power** sensor the house's use is grid + solar, so a battery is not part of it. With one (most\n  inverters with a battery have such a sensor) the house and the solar coverage count the battery too.\n- W and kW, Wh and kWh are both understood: the plugin reads each sensor's unit.\n- From 2.0.0 the sensors are chosen per tile, not under **When building**: after the update, choose them again in\n  the tile's settings.\n"
+    "en": "# Energy flow\n\nElectricity at home with solar panels on one tile, in the spirit of Home Assistant's energy dashboard.\n\n**The tile** shows the sun, the house and the grid side by side: what the panels make now, what the house uses, and\nwhat comes from the grid or goes back to it. Arrows show where the power flows; a circle takes its colour while power\nflows there (amber for the sun, blue for power from the grid, green for power to it). Under them, when there is room:\n\n- a bar of the house's use, amber as far as the sun covers it, blue for the rest (\"Solar covers 46 %\");\n- the day so far (\"Today: solar 3.4 kWh · from the grid 5.2 kWh\");\n- what the panels made against today's forecast, as a bar.\n\nIt fits any size from 1 x 1 to 6 x 3: on a narrow tile it shows the grid and, under it, the sun. Each part shows\nonly while there is room for it and a sensor for it. **A tap** opens a card: at the left the flow as in Home Assistant's energy card, the sun above, the grid and the\nhouse below, joined by lines that take their colour and a dot where power flows; at the right every chosen sensor in\na row of its own (grid, solar, house, coverage, solar today, forecast with how much of it is made, grid today).\n\n## Set up\n\n1. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen and build it once.\n2. In **Layout**, place the **Energy** tile and choose its sensors in the tile's settings:\n   - **Grid power** (needed): your meter's power now in W or kW, positive while power comes from the grid and\n     negative while it goes back. A meter that counts the other way round: switch on **Invert the grid**. A kWh\n     counter does not work here; the tile says so.\n   - **Solar power**: what the panels make now.\n   - **House power**: what the house uses now, if you have such a sensor. Without it the house is grid + solar.\n   - **Solar coverage**: a sensor in % if you have one; without it the share is worked out from solar and the house.\n   - **Solar today**, **Grid today**: today's energy in kWh, for the day so far.\n   - **Forecast today**: today's solar forecast in kWh (Forecast.Solar, Solcast).\n   - **Battery power**: the battery's power now in W or kW, positive while it discharges, negative while it charges.\n     Turn on **Invert the battery** if your sensor counts charging as positive.\n   - **Battery charge**: the battery's state of charge in %.\n\n   Leave empty what you do not have. Another choice needs no new build: the tile shows it at once.\n\n## Good to know\n\n- Without a **House power** sensor the house's use is grid + solar + battery (what the battery gives, less what it\n  takes). With one, that sensor's value is used as it is.\n- With a battery the tile shows a line such as \"Battery 64 % · charging 450 W\" where there is room; a tall tile\n  (such as 2x4) has room for everything.\n- W and kW, Wh and kWh are both understood: the plugin reads each sensor's unit.\n- From 2.0.0 the sensors are chosen per tile, not under **When building**: after the update, choose them again in\n  the tile's settings.\n\n## A hobby project\n\nThis plugin is a private, non-commercial hobby project. I build and maintain it in my spare time and share it\nfree of charge as open source under the [MIT License](LICENSE). It is free and will stay free: there is no paid\nversion, no paid feature and no paid support.\n\nBug reports and ideas are welcome, but please keep in mind:\n\n- There is no support and no guaranteed response time. I answer when I find the time, which can take days or weeks.\n- Not every request gets built. I add what fits the plugin and what I can keep working over time.\n- Pull requests are welcome; for a larger change, open an issue first so we can agree on the way.\n\n### No warranty, no liability\n\nThe plugin is provided \"as is\", without any warranty and without guaranteed support, updates or fixes. You use it at\nyour own risk. To the extent permitted by law, I accept no liability for any damage or data loss resulting from its\nuse. The full terms are in the [MIT License](LICENSE).\n\n### Buy me a coffee\n\nIf the plugin is useful to you and you would like to say thanks, you are welcome to buy me a coffee. A donation is\nentirely voluntary: it is a thank-you, not a payment. It does not buy support, features, a response time or any other\nservice, and the plugin stays exactly the same for everyone, whether they donate or not.\n\n[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=hflocki&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/hflocki)\n\n☕ [buymeacoffee.com/hflocki](https://www.buymeacoffee.com/hflocki)\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 2.0.0\n- The sensors are chosen in the tile's settings instead of when building, and every one but the grid's power may stay\n  empty. Another choice shows at once, without a new build. After the update, choose them again on each tile.\n- A sensor for the house's power: with it the house and the solar coverage count a battery too.\n- The tile says why it shows nothing: no grid sensor chosen, no value from it, or a kWh counter chosen as the grid\n  power.\n- Thanks to @Nokius for the first fix of the coverage field.\n\n## 1.1.4\n- On a small card the rings choose a font and icon that fit, and leave out the day where it does not fit.\n- Each value in the list is as wide as it is; the names take the rest, smaller on a narrow list.\n\n## 1.1.3\n- Each sensor has its own default entity, and the picture on the Plugins page shows the plugin with values.\n\n## 1.1.2\n- On the card, the names under the circles stay inside the card at its edges.\n\n## 1.1.1\n- The icon sits inside its circle as one part, and an idle circle is lighter, so the grey icon reads in the light look too.\n- Amber and yellow words and icons take the ink on the light look, where they were too faint to read; the dark look keeps its colours.\n- Parts not shown are hidden, so nothing lies outside the tile before the first values arrive.\n\n## 1.1.0\n- The card on a tap: the flow as in Home Assistant's energy card (the sun above, the grid and the house below, lines\n  with a dot where power flows) and every sensor in a row of its own.\n\n## 1.0.0\n- First version: solar, house and grid side by side with the direction of the flow, the share of the house's use the\n  sun covers, and the day so far with the forecast; narrow, the grid and the sun under each other.\n"
+    "en": "# Changelog\n\n## 2.1.2\n- On a narrow card the names under the grid and the house each keep to their half and no longer overlap.\n\n## 2.1.1\n- On small screens the card keeps every part inside it: rows not in use are hidden, and the names under the\n  circles stay inside the diagram instead of reaching into the list.\n\n## 2.1.0\n- A battery: its power and its charge can be chosen in the tile's settings. The tile shows a line such as\n  \"Battery 64 % · charging 450 W\", the card a row for each. Without a house sensor the house counts what the battery\n  gives or takes. \"Invert the battery\" for a sensor that counts charging as positive.\n- The tile may be up to 4 rows high (such as 2x4).\n\n## 2.0.0\n- The sensors are chosen in the tile's settings instead of when building, and every one but the grid's power may stay\n  empty. Another choice shows at once, without a new build. After the update, choose them again on each tile.\n- A sensor for the house's power: with it the house and the solar coverage count a battery too.\n- The tile says why it shows nothing: no grid sensor chosen, no value from it, or a kWh counter chosen as the grid\n  power.\n- Thanks to @Nokius for the first fix of the coverage field.\n\n## 1.1.4\n- On a small card the rings choose a font and icon that fit, and leave out the day where it does not fit.\n- Each value in the list is as wide as it is; the names take the rest, smaller on a narrow list.\n\n## 1.1.3\n- Each sensor has its own default entity, and the picture on the Plugins page shows the plugin with values.\n\n## 1.1.2\n- On the card, the names under the circles stay inside the card at its edges.\n\n## 1.1.1\n- The icon sits inside its circle as one part, and an idle circle is lighter, so the grey icon reads in the light look too.\n- Amber and yellow words and icons take the ink on the light look, where they were too faint to read; the dark look keeps its colours.\n- Parts not shown are hidden, so nothing lies outside the tile before the first values arrive.\n\n## 1.1.0\n- The card on a tap: the flow as in Home Assistant's energy card (the sun above, the grid and the house below, lines\n  with a dot where power flows) and every sensor in a row of its own.\n\n## 1.0.0\n- First version: solar, house and grid side by side with the direction of the flow, the share of the house's use the\n  sun covers, and the day so far with the forecast; narrow, the grid and the sun under each other.\n"
    },
    "image": "store.png"
   },
@@ -13773,14 +13832,14 @@
    "label": "community",
    "status": "ok",
    "release": {
-    "version": "1.1.7",
-    "sha": "53f9df6fe3ffb0c4d33f57f3975289e970b216fa",
-    "date": "2026-10-21",
-    "tag": "1.1.7"
+    "version": "1.2.0",
+    "sha": "2bf852afaf88c35096a67bc64adce81819abdda8",
+    "date": "2026-12-01",
+    "tag": "1.2.0"
    },
    "manifest": {
     "id": "tankerkoenig",
-    "version": "1.1.7",
+    "version": "1.2.0",
     "api": "0.9",
     "icon": "car",
     "maintainer": "hflocki",
@@ -13836,7 +13895,21 @@
        "e10",
        "diesel"
       ],
+      "fields": {
+       "first_station": {
+        "path": "station_names[0]",
+        "as": "text"
+       },
+       "first_diesel": {
+        "path": "diesel[0]",
+        "as": "number"
+       }
+      },
       "example": "tile_example",
+      "preview": {
+       "title": "{first_station}",
+       "value": "Diesel {first_diesel} €"
+      },
       "options": [
        {
         "id": "diesel",
@@ -14076,10 +14149,10 @@
     }
    },
    "readme": {
-    "en": "# Fuel prices (DE)\n\nA tile with the prices for diesel, Super E10 and Super E5 at your petrol stations, from Home Assistant's\n[Tankerkönig integration](https://www.home-assistant.io/integrations/tankerkoenig/). It is the idea of the Lovelace\n[Tankerkönig card](https://github.com/timmaurice/lovelace-tankerkoenig-card), drawn on a Tessera screen.\n\nThe plugin asks no internet service itself: the integration already fetches the prices. One template sensor gathers\nthe stations you choose into lists, and the tile draws them.\n\n**Which stations, and in which order**, you set in the template sensor: one station or up to ten.\n\n**What the tile shows** you set per tile, in the editor's inspector:\n\n- **Diesel**, **Super E10**, **Super E5**: each price on or off.\n- **Sort by**: the order of the sensor, or the cheapest first for one fuel.\n- **Only the cheapest**: just the cheapest one, two, three ... stations for that fuel.\n- **Hide closed stations**, **Show the address**, **Show open or closed**, **Show price changes** (a price that went\n  up turns red, one that went down green, until the next change).\n\nOn one column the tile shows the first station (the cheapest, when it sorts) with its price large. From two columns on\nit is a list: a header with the fuels, and a row per station with its name, its address and a price per fuel, the tenth\nof a cent small, as the price boards at the road write it.\n\n## Set up\n\n1. Set up the Tankerkönig integration in Home Assistant, with the stations you want, if you have not yet.\n2. Copy [`home_assistant/fuel_prices_template.yaml`](home_assistant/fuel_prices_template.yaml) into your\n   `configuration.yaml` (or a file it includes) and put the device ids of your stations under `stations:`. The\n   file's comments say where to find them; a Tankerkönig card on a dashboard has the same ids under its `stations:`.\n   Restart Home Assistant once. **Developer tools**, **States**, then shows `sensor.fuel_prices_for_screens` with the\n   lists `station_names`, `station_places`, `station_open`, `diesel`, `e10` and `e5`.\n3. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen; the screen builds.\n4. In **Layout**, place the **Fuel prices** tile from the library's Plugins group, and choose the sensor in its\n   inspector (only sensors with these lists are offered).\n5. Choose the fuels, the sorting and the rest. The tile follows at once.\n\nTo change the stations later, edit the list in the template sensor and reload it (**Developer tools**, **YAML**,\n**Template entities**): no new build of the screen.\n\n## Station in front\n\n**Station in front** in the inspector takes a part of a station's name or address (`JET`, `Burger`). That station\ncomes first: a tile of one cell shows it, a list has it on top, and the others follow sorted as set. Empty leaves the\norder as it is.\n\n## Card, one cell and top bar\n\n- A tap on the tile opens a card with every station of the sensor: every fuel, its address, open or closed.\n- A tile of one cell with two or three fuels chosen shows the station's name and a row per fuel; with one fuel, that\n  price large. An arrow beside a price says how it last changed: up in red, down in green.\n- The top bar item **Cheap fuel** (Top bar, Add, From plugins) says \"Diesel 1,759 · JET\" while the cheapest price of\n  a fuel is at a limit or under. Choose the template sensor under **When building** in the plugin's details; then on\n  the screen (hold the top bar, Settings, Plugins) or in the plugin's details: **Cheap fuel in the top bar** on, the\n  **Fuel**, and the **Price limit** in cents (180 for 1,80 €).\n\n## Good to know\n\n- The tile shows a new price as soon as the integration has it (by default every 30 minutes in Home Assistant).\n- A station that is closed keeps its last prices, muted. \"No prices\" means the station reports none right now.\n- A price of 0 in the sensor means \"none\": the station does not sell that fuel, or has no price for it now.\n\n## Privacy\n\nThe plugin talks to no service. Its data comes from Home Assistant, from the Tankerkönig integration you set up there.\nTankerkönig publishes the data of the German market transparency office for fuels (MTS-K) under\n[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).\n"
+    "en": "# Fuel prices (DE)\n\nA tile with the prices for diesel, Super E10 and Super E5 at your petrol stations, from Home Assistant's\n[Tankerkönig integration](https://www.home-assistant.io/integrations/tankerkoenig/). It is the idea of the Lovelace\n[Tankerkönig card](https://github.com/timmaurice/lovelace-tankerkoenig-card), drawn on a Tessera screen.\n\nThe plugin asks no internet service itself: the integration already fetches the prices. One template sensor gathers\nthe stations you choose into lists, and the tile draws them.\n\n**Which stations, and in which order**, you set in the template sensor: one station or up to ten.\n\n**What the tile shows** you set per tile, in the editor's inspector:\n\n- **Diesel**, **Super E10**, **Super E5**: each price on or off.\n- **Sort by**: the order of the sensor, or the cheapest first for one fuel.\n- **Only the cheapest**: just the cheapest one, two, three ... stations for that fuel.\n- **Hide closed stations**, **Show the address**, **Show open or closed**, **Show price changes** (a price that went\n  up turns red, one that went down green, until the next change).\n\nOn one column the tile shows the first station (the cheapest, when it sorts) with its price large. From two columns on\nit is a list: a header with the fuels, and a row per station with its name, its address and a price per fuel, the tenth\nof a cent small, as the price boards at the road write it.\n\n## Set up\n\n1. Set up the Tankerkönig integration in Home Assistant, with the stations you want, if you have not yet.\n2. Copy [`home_assistant/fuel_prices_template.yaml`](home_assistant/fuel_prices_template.yaml) into your\n   `configuration.yaml` (or a file it includes) and put the device ids of your stations under `stations:`. The\n   file's comments say where to find them; a Tankerkönig card on a dashboard has the same ids under its `stations:`.\n   Restart Home Assistant once. **Developer tools**, **States**, then shows `sensor.fuel_prices_for_screens` with the\n   lists `station_names`, `station_places`, `station_open`, `diesel`, `e10` and `e5`.\n3. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen; the screen builds.\n4. In **Layout**, place the **Fuel prices** tile from the library's Plugins group, and choose the sensor in its\n   inspector (only sensors with these lists are offered).\n5. Choose the fuels, the sorting and the rest. The tile follows at once.\n\nIn the editor the tile shows the first station of your sensor and its diesel price. The full tile, with every\nstation, fuel and option, is drawn by the screen itself.\n\nTo change the stations later, edit the list in the template sensor and reload it (**Developer tools**, **YAML**,\n**Template entities**): no new build of the screen.\n\n## Station in front\n\n**Station in front** in the inspector takes a part of a station's name or address (`JET`, `Burger`). That station\ncomes first: a tile of one cell shows it, a list has it on top, and the others follow sorted as set. Empty leaves the\norder as it is.\n\n## Card, one cell and top bar\n\n- A tap on the tile opens a card with every station of the sensor: every fuel, its address, open or closed.\n- A tile of one cell with two or three fuels chosen shows the station's name and a row per fuel; with one fuel, that\n  price large. An arrow beside a price says how it last changed: up in red, down in green.\n- The top bar item **Cheap fuel** (Top bar, Add, From plugins) says \"Diesel 1,759 · JET\" while the cheapest price of\n  a fuel is at a limit or under. Choose the template sensor under **When building** in the plugin's details; then on\n  the screen (hold the top bar, Settings, Plugins) or in the plugin's details: **Cheap fuel in the top bar** on, the\n  **Fuel**, and the **Price limit** in cents (180 for 1,80 €).\n\n## Good to know\n\n- The tile shows a new price as soon as the integration has it (by default every 30 minutes in Home Assistant).\n- A station that is closed keeps its last prices, muted. \"No prices\" means the station reports none right now.\n- A price of 0 in the sensor means \"none\": the station does not sell that fuel, or has no price for it now.\n\n## Privacy\n\nThe plugin talks to no service. Its data comes from Home Assistant, from the Tankerkönig integration you set up there.\nTankerkönig publishes the data of the German market transparency office for fuels (MTS-K) under\n[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).\n\n## A hobby project\n\nThis plugin is a private, non-commercial hobby project. I build and maintain it in my spare time and share it\nfree of charge as open source under the [MIT License](LICENSE). It is free and will stay free: there is no paid\nversion, no paid feature and no paid support.\n\nBug reports and ideas are welcome, but please keep in mind:\n\n- There is no support and no guaranteed response time. I answer when I find the time, which can take days or weeks.\n- Not every request gets built. I add what fits the plugin and what I can keep working over time.\n- Pull requests are welcome; for a larger change, open an issue first so we can agree on the way.\n\n### No warranty, no liability\n\nThe plugin is provided \"as is\", without any warranty and without guaranteed support, updates or fixes. You use it at\nyour own risk. To the extent permitted by law, I accept no liability for any damage or data loss resulting from its\nuse. The full terms are in the [MIT License](LICENSE).\n\n### Buy me a coffee\n\nIf the plugin is useful to you and you would like to say thanks, you are welcome to buy me a coffee. A donation is\nentirely voluntary: it is a thank-you, not a payment. It does not buy support, features, a response time or any other\nservice, and the plugin stays exactly the same for everyone, whether they donate or not.\n\n[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=hflocki&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/hflocki)\n\n☕ [buymeacoffee.com/hflocki](https://www.buymeacoffee.com/hflocki)\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 1.1.7\n- A picture for the Plugins page.\n\n## 1.1.6\n- New in the inspector: **Station in front**, a part of a name or address (JET, Burger). That station comes first,\n  in one cell too; the others follow sorted as before.\n\n## 1.1.0\n- A tap on the tile opens a card with every station, every fuel, its address and whether it is open.\n- One cell with two or three fuels chosen shows a row per fuel under the station's name.\n- An arrow beside a price that changed: up in red, down in green.\n- New top bar item **Cheap fuel**: \"Diesel 1,759 · JET\" while the cheapest price of a fuel is at a limit or under.\n  Choose the template sensor in the plugin's details, and switch it on, the fuel and the limit on the screen.\n\n## 0.1.0\n- First version: E5, E10 and diesel at up to ten stations you pick, sorted, filtered and coloured the way you choose.\n"
+    "en": "# Changelog\n\n## 1.2.0\n- The editor draws the tile from the chosen sensor: the first station and its diesel price, instead of a\n  placeholder.\n\n## 1.1.7\n- A picture for the Plugins page.\n\n## 1.1.6\n- New in the inspector: **Station in front**, a part of a name or address (JET, Burger). That station comes first,\n  in one cell too; the others follow sorted as before.\n\n## 1.1.0\n- A tap on the tile opens a card with every station, every fuel, its address and whether it is open.\n- One cell with two or three fuels chosen shows a row per fuel under the station's name.\n- An arrow beside a price that changed: up in red, down in green.\n- New top bar item **Cheap fuel**: \"Diesel 1,759 · JET\" while the cheapest price of a fuel is at a limit or under.\n  Choose the template sensor in the plugin's details, and switch it on, the fuel and the limit on the screen.\n\n## 0.1.0\n- First version: E5, E10 and diesel at up to ten stations you pick, sorted, filtered and coloured the way you choose.\n"
    },
    "image": "store.png"
   },
@@ -15407,14 +15480,14 @@
    "label": "community",
    "status": "ok",
    "release": {
-    "version": "1.3.1",
-    "sha": "58132d1469a65ff600cd5cd4d96552cfd789c2f7",
-    "date": "2026-11-19",
-    "tag": "1.3.1"
+    "version": "1.4.0",
+    "sha": "51ca31e4773d05fb80fd320b53a2ac48b64ad6ce",
+    "date": "2026-12-01",
+    "tag": "1.4.0"
    },
    "manifest": {
     "id": "weather_warnings",
-    "version": "1.3.1",
+    "version": "1.4.0",
     "api": "0.13",
     "icon": "alert-circle",
     "maintainer": "hflocki",
@@ -15472,7 +15545,7 @@
        "min": "1x1",
        "max": "4x3"
       },
-      "memory": 2000,
+      "memory": 2100,
       "pictures": 1,
       "example": "tile_example",
       "options": [
@@ -15547,6 +15620,13 @@
           "label": "map_thu"
          }
         ]
+       },
+       {
+        "id": "map_idle",
+        "kind": "toggle",
+        "default": true,
+        "label": "map_idle",
+        "hint": "map_idle_hint"
        }
       ]
      }
@@ -15591,6 +15671,8 @@
       "input_dwd_advance_hint": "Der Sensor ..._advance_warning_level derselben Integration, für kommende Warnungen.",
       "map": "Warnkarte",
       "map_hint": "Die DWD-Karte einer Region neben den Warnungen: auf der Kachel ab 2 x 1 und auf der Detailkarte. Nicht auf Boards ohne Bilder.",
+      "map_idle": "Karte auch ohne Warnung",
+      "map_idle_hint": "Aus: Die Karte erscheint nur, solange eine Warnung gilt; sonst nutzen Kachel und Detailkarte die ganze Breite.",
       "map_none": "Keine",
       "map_de": "Deutschland",
       "map_baw": "Baden-Württemberg",
@@ -15637,6 +15719,8 @@
       "input_dwd_advance_hint": "The sensor ..._advance_warning_level of the same integration, for warnings to come.",
       "map": "Warning map",
       "map_hint": "The DWD's map of a region beside the warnings: on the tile from 2 x 1, and on the card. Not on boards without pictures.",
+      "map_idle": "Map without a warning too",
+      "map_idle_hint": "Off: the map shows only while a warning is in force; otherwise the tile and the card use the whole width.",
       "map_none": "None",
       "map_de": "Germany",
       "map_baw": "Baden-Württemberg",
@@ -15655,10 +15739,10 @@
     }
    },
    "readme": {
-    "en": "# Weather warnings\n\nWeather warnings of the DWD from Home Assistant on one tile, in the spirit of the Lovelace\n[nina-dwd-card](https://github.com/timmaurice/lovelace-nina-dwd-card).\n\n**The tile** (1 x 1 and up) shows the strongest warning in force: its icon (thunderstorm, wind, rain, snow, ice, fog,\nheat ...) in a circle of its level's colour, its short name (\"Sturmböen\") and until when it lasts, and \"+2\" when there\nare more. The tile itself takes the level's colour lightly: yellow for a weather warning, orange for notable weather,\nred for severe weather, purple for extreme weather. Without a warning it shows a quiet shield and \"No warnings\", or the DWD's advance warning, muted.\n\n**Larger tiles** (two rows and more) show every warning as the card does: its headline in its level's colour, when\nit is in force and its text. With a **Warning map** chosen, the DWD's map of your region stands beside them, from\n2 x 1 on, and on the card too. Boards without pictures (the CYD, the 3.5- and 4-inch Hosyond and Waveshare) leave the\nmap out.\n\n**A tap** opens a card with every warning, the strongest first and the advance warning last: a bar in its level's\ncolour, its icon and headline, when it is in force and where it comes from, and its text in as many lines as fit.\n\n## Set up\n\n1. Have the [DWD Weather Warnings](https://www.home-assistant.io/integrations/dwd_weather_warnings/) integration for\n   your region (sensors `..._current_warning_level` and `..._advance_warning_level`).\n2. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen.\n3. In the plugin's details on the screen's Plugins tab, under **When building**, choose **DWD current warning level**\n   and **DWD advance warning level**. **Save and build**.\n4. In **Layout**, place the **Weather warnings** tile: 1 x 1 for the strongest warning, 2 x 2 or larger for every\n   warning with its text.\n5. Optional: in the tile's options, choose a **Warning map** (Germany or your federal state) for the DWD's map beside\n   the warnings.\n\n## Good to know\n\n- The screen reads the sensors and their attributes itself; a change of the chosen entities builds the screen again.\n- The DWD's first three warnings and its first advance warning are shown. A warning disappears as soon as Home\n  Assistant no longer counts it or its end time has passed.\n- Without a time the tile names the source (\"DWD\"). A DWD level whose warnings have no details (yet) shows as\n  \"Warning level 1\".\n\n\n## Privacy\n\nWith a **Warning map** chosen, the Tessera app in Home Assistant fetches the map, a PNG, from `www.dwd.de` (the\nDeutscher Wetterdienst) and sends it to the screen. The DWD sees the address of your Home Assistant, as any visitor of\nits website; nothing else is sent. Without a map the plugin reaches no service outside your home. The maps are the\nDWD's, free to use with its name as the source (`Quelle: Deutscher Wetterdienst`).\n\n## A hobby project\n\nThis plugin is made and maintained in my spare time, for free and without any warranty. Bug reports and ideas are\nwelcome, but please keep in mind:\n\n- There is no support and no guaranteed response time. I answer when I find the time, which can take days or weeks.\n- Not every request gets built. I add what fits the plugin and what I can keep working over time.\n- Issues are for bugs and concrete ideas, not for chatting. Please use the forms, keep to one topic per issue, and\n  add a 👍 reaction instead of a \"+1\" or \"same here\" comment.\n- Pull requests are welcome; for a larger change, open an issue first so we can agree on the way.\n"
+    "en": "# Weather warnings\n\nWeather warnings of the DWD from Home Assistant on one tile, in the spirit of the Lovelace\n[nina-dwd-card](https://github.com/timmaurice/lovelace-nina-dwd-card).\n\n**The tile** (1 x 1 and up) shows the strongest warning in force: its icon (thunderstorm, wind, rain, snow, ice, fog,\nheat ...) in a circle of its level's colour, its short name (\"Sturmböen\") and until when it lasts, and \"+2\" when there\nare more. The tile itself takes the level's colour lightly: yellow for a weather warning, orange for notable weather,\nred for severe weather, purple for extreme weather. Without a warning it shows a green shield and \"No warnings\", or the DWD's advance warning, muted. On larger tiles\nand on the card the shield stands centred, with an advance warning as a line under it.\n\n**Larger tiles** (two rows and more) show every warning as the card does: its headline in its level's colour, when\nit is in force and its text. With a **Warning map** chosen, the DWD's map of your region stands beside them, from\n2 x 1 on, and on the card too. Boards without pictures (the CYD, the 3.5- and 4-inch Hosyond and Waveshare) leave the\nmap out.\n\n**A tap** opens a card with every warning, the strongest first and the advance warning last: a bar in its level's\ncolour, its icon and headline, when it is in force and where it comes from, and its text in as many lines as fit.\n\n## Set up\n\n1. Have the [DWD Weather Warnings](https://www.home-assistant.io/integrations/dwd_weather_warnings/) integration for\n   your region (sensors `..._current_warning_level` and `..._advance_warning_level`).\n2. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen.\n3. In the plugin's details on the screen's Plugins tab, under **When building**, choose **DWD current warning level**\n   and **DWD advance warning level**. **Save and build**.\n4. In **Layout**, place the **Weather warnings** tile: 1 x 1 for the strongest warning, 2 x 2 or larger for every\n   warning with its text.\n5. Optional: in the tile's options, choose a **Warning map** (Germany or your federal state) for the DWD's map beside\n   the warnings. Switch off **Map without a warning too** to show the map only while a warning is in force.\n\n## Good to know\n\n- The screen reads the sensors and their attributes itself; a change of the chosen entities builds the screen again.\n- The DWD's first three warnings and its first advance warning are shown. A warning disappears as soon as Home\n  Assistant no longer counts it or its end time has passed.\n- Without a time the tile names the source (\"DWD\"). A DWD level whose warnings have no details (yet) shows as\n  \"Warning level 1\".\n\n\n## Privacy\n\nWith a **Warning map** chosen, the Tessera app in Home Assistant fetches the map, a PNG, from `www.dwd.de` (the\nDeutscher Wetterdienst) and sends it to the screen. The DWD sees the address of your Home Assistant, as any visitor of\nits website; nothing else is sent. Without a map the plugin reaches no service outside your home. The maps are the\nDWD's, free to use with its name as the source (`Quelle: Deutscher Wetterdienst`).\n\n## A hobby project\n\nThis plugin is a private, non-commercial hobby project. I build and maintain it in my spare time and share it\nfree of charge as open source under the [MIT License](LICENSE). It is free and will stay free: there is no paid\nversion, no paid feature and no paid support.\n\nBug reports and ideas are welcome, but please keep in mind:\n\n- There is no support and no guaranteed response time. I answer when I find the time, which can take days or weeks.\n- Not every request gets built. I add what fits the plugin and what I can keep working over time.\n- Pull requests are welcome; for a larger change, open an issue first so we can agree on the way.\n\n### No warranty, no liability\n\nThe plugin is provided \"as is\", without any warranty and without guaranteed support, updates or fixes. You use it at\nyour own risk. To the extent permitted by law, I accept no liability for any damage or data loss resulting from its\nuse. The full terms are in the [MIT License](LICENSE).\n\n### Buy me a coffee\n\nIf the plugin is useful to you and you would like to say thanks, you are welcome to buy me a coffee. A donation is\nentirely voluntary: it is a thank-you, not a payment. It does not buy support, features, a response time or any other\nservice, and the plugin stays exactly the same for everyone, whether they donate or not.\n\n[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=hflocki&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/hflocki)\n\n☕ [buymeacoffee.com/hflocki](https://www.buymeacoffee.com/hflocki)\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 1.3.1\n- On a small screen, a tile of two rows with two warnings no longer leaves an empty line below its edge.\n\n## 1.3.0\n- The tile grows up to 4 x 3. From two rows it shows every warning with its headline in its level's colour, its time\n  and its text, as the card does; one row high it stays as before.\n- New option **Warning map**: the DWD's map of your region (Germany or a federal state) beside the warnings, on the\n  tile from 2 x 1 and on the card. The app fetches the picture from www.dwd.de; boards without pictures (CYD) show none.\n- The headlines on the card take their level's colour.\n\n## 1.2.0\n- NINA is gone: the plugin shows the DWD's warnings only. Its two NINA fields were required by the app, so the plugin\n  could not be added without them (#1), and newer Home Assistant versions give NINA's sensors no text anyway.\n- A warning that has ended leaves the tile and the card: the plugin reads the DWD's `warning_count` and shows only the\n  slots it counts, because Home Assistant sends nothing for an attribute that is gone; a warning past its end is\n  dropped too (#2).\n\n## 1.1.2\n- The icon sits inside its circle as one part, and an idle circle is lighter, so the grey icon reads in the light look too.\n- Amber and yellow words and icons take the ink on the light look, where they were too faint to read; the dark look keeps its colours.\n\n## 1.1.1\n- Opacities are written only when they change, so the tile is not redrawn every second.\n\n## 1.1.0\n- The tint covers the whole tile with its own corners; the circle is light and the icon takes the level's colour.\n- A DWD level without the details of its warnings shows as \"Warning level 1\", the advance warning too.\n- NINA's severity is read whatever its case, for a template sensor fed by `nina.get_details` (README).\n- Without a time, the tile names the source of the warning.\n\n## 1.0.0\n- First version: the strongest DWD or NINA warning on a tile in the colour of its level, and a card with every\n  warning, its time, source and text.\n"
+    "en": "# Changelog\n\n## 1.4.0\n- Without a warning the tile shows a green shield, so \"all clear\" reads at a glance; while no sensor is chosen it\n  stays grey.\n- From two rows, and on the card, \"No warnings\" stands centred with a larger shield instead of a line in the corner.\n- An advance warning alone no longer fills a larger tile: it shows as a muted line under \"No warnings\". On the card it\n  stays listed below.\n- New option **Map without a warning too** (on by default): switched off, the DWD's map shows only while a warning is\n  in force, and the tile and the card use the whole width otherwise.\n- The map on the tile runs over its whole height to its right edge, its proportions kept, and a warning tints only\n  the part beside the map, not the map too.\n\n## 1.3.1\n- On a small screen, a tile of two rows with two warnings no longer leaves an empty line below its edge.\n\n## 1.3.0\n- The tile grows up to 4 x 3. From two rows it shows every warning with its headline in its level's colour, its time\n  and its text, as the card does; one row high it stays as before.\n- New option **Warning map**: the DWD's map of your region (Germany or a federal state) beside the warnings, on the\n  tile from 2 x 1 and on the card. The app fetches the picture from www.dwd.de; boards without pictures (CYD) show none.\n- The headlines on the card take their level's colour.\n\n## 1.2.0\n- NINA is gone: the plugin shows the DWD's warnings only. Its two NINA fields were required by the app, so the plugin\n  could not be added without them (#1), and newer Home Assistant versions give NINA's sensors no text anyway.\n- A warning that has ended leaves the tile and the card: the plugin reads the DWD's `warning_count` and shows only the\n  slots it counts, because Home Assistant sends nothing for an attribute that is gone; a warning past its end is\n  dropped too (#2).\n\n## 1.1.2\n- The icon sits inside its circle as one part, and an idle circle is lighter, so the grey icon reads in the light look too.\n- Amber and yellow words and icons take the ink on the light look, where they were too faint to read; the dark look keeps its colours.\n\n## 1.1.1\n- Opacities are written only when they change, so the tile is not redrawn every second.\n\n## 1.1.0\n- The tint covers the whole tile with its own corners; the circle is light and the icon takes the level's colour.\n- A DWD level without the details of its warnings shows as \"Warning level 1\", the advance warning too.\n- NINA's severity is read whatever its case, for a template sensor fed by `nina.get_details` (README).\n- Without a time, the tile names the source of the warning.\n\n## 1.0.0\n- First version: the strongest DWD or NINA warning on a tile in the colour of its level, and a card with every\n  warning, its time, source and text.\n"
    },
    "image": "store.png"
   },
