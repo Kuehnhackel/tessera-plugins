@@ -3,7 +3,7 @@
  "likes": {
   "air_quality": 5,
   "bt_proxy": 2,
-  "buienradar": 6,
+  "buienradar": 7,
   "cinema": 2,
   "creality": 1,
   "custom_card": 32,
@@ -14,7 +14,7 @@
   "flip_clock": 35,
   "guition_relays": 6,
   "new_music": 8,
-  "ora": 4,
+  "ora": 5,
   "ov_departures": 4,
   "photo_clock": 2,
   "photo_slideshow": 5,
@@ -22,7 +22,7 @@
   "plane_radar": 2,
   "pollen": 2,
   "scmt": 2,
-  "screen_camera": 11,
+  "screen_camera": 12,
   "select_buttons": 2,
   "status_tile": 12,
   "swiss_departures": 1,
@@ -37,7 +37,7 @@
   "waste_overview": 5,
   "waze_traveltime": 4,
   "weather_warnings": 1,
-  "wifi_qr": 7,
+  "wifi_qr": 8,
   "world_clock": 4
  }
 }
