@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-01T12:34:46Z",
+ "generated": "2026-12-02T04:39:55Z",
  "plugin_api": "0.29",
  "blocked": [],
  "featured": [
@@ -7331,15 +7331,15 @@
    "label": "community",
    "status": "ok",
    "release": {
-    "version": "2.1.2",
-    "sha": "6c001519c88036bacdd326d45773236c9f45e5f7",
+    "version": "2.3.0",
+    "sha": "aa32e0b15a4566c18393cfa5494aa70a99aeebce",
     "date": "2026-12-01",
-    "tag": "2.1.2"
+    "tag": "2.3.0"
    },
    "manifest": {
     "id": "energy_flow",
-    "version": "2.1.2",
-    "api": "0.15",
+    "version": "2.3.0",
+    "api": "0.26",
     "icon": "solar-power",
     "maintainer": "hflocki",
     "license": "MIT",
@@ -7383,6 +7383,30 @@
         "default": false,
         "label": "invert",
         "hint": "invert_hint"
+       },
+       {
+        "id": "grid_import",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "attributes": [
+         "unit_of_measurement"
+        ],
+        "label": "opt_grid_import",
+        "hint": "opt_grid_import_hint"
+       },
+       {
+        "id": "grid_export",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "attributes": [
+         "unit_of_measurement"
+        ],
+        "label": "opt_grid_export",
+        "hint": "opt_grid_export_hint"
        },
        {
         "id": "pv",
@@ -7571,7 +7595,11 @@
       "battery_invert": "Akku umkehren",
       "battery_invert_hint": "Für einen Akku-Sensor, der Laden als positiv zählt.",
       "opt_battery_soc": "Akkustand",
-      "opt_battery_soc_hint": "Der Ladestand des Akkus in %. Darf leer bleiben."
+      "opt_battery_soc_hint": "Der Ladestand des Akkus in %. Darf leer bleiben.",
+      "opt_grid_import": "Netzbezug",
+      "opt_grid_import_hint": "Nur wenn dein Zähler getrennte Sensoren hat: Leistung aus dem Netz jetzt, in W oder kW. Ersetzt die Netzleistung; darf leer bleiben.",
+      "opt_grid_export": "Einspeisung",
+      "opt_grid_export_hint": "Nur wenn dein Zähler getrennte Sensoren hat: Leistung ins Netz jetzt, in W oder kW. Darf leer bleiben."
      }
     },
     "en": {
@@ -7639,15 +7667,19 @@
       "battery_invert": "Invert the battery",
       "battery_invert_hint": "For a battery sensor that counts charging as positive.",
       "opt_battery_soc": "Battery charge",
-      "opt_battery_soc_hint": "The battery's state of charge in %. May stay empty."
+      "opt_battery_soc_hint": "The battery's state of charge in %. May stay empty.",
+      "opt_grid_import": "Grid import",
+      "opt_grid_import_hint": "Only if your meter has separate sensors: power from the grid now, in W or kW. Takes the place of Grid power; may stay empty.",
+      "opt_grid_export": "Grid export",
+      "opt_grid_export_hint": "Only if your meter has separate sensors: power to the grid now, in W or kW. May stay empty."
      }
     }
    },
    "readme": {
-    "en": "# Energy flow\n\nElectricity at home with solar panels on one tile, in the spirit of Home Assistant's energy dashboard.\n\n**The tile** shows the sun, the house and the grid side by side: what the panels make now, what the house uses, and\nwhat comes from the grid or goes back to it. Arrows show where the power flows; a circle takes its colour while power\nflows there (amber for the sun, blue for power from the grid, green for power to it). Under them, when there is room:\n\n- a bar of the house's use, amber as far as the sun covers it, blue for the rest (\"Solar covers 46 %\");\n- the day so far (\"Today: solar 3.4 kWh · from the grid 5.2 kWh\");\n- what the panels made against today's forecast, as a bar.\n\nIt fits any size from 1 x 1 to 6 x 3: on a narrow tile it shows the grid and, under it, the sun. Each part shows\nonly while there is room for it and a sensor for it. **A tap** opens a card: at the left the flow as in Home Assistant's energy card, the sun above, the grid and the\nhouse below, joined by lines that take their colour and a dot where power flows; at the right every chosen sensor in\na row of its own (grid, solar, house, coverage, solar today, forecast with how much of it is made, grid today).\n\n## Set up\n\n1. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen and build it once.\n2. In **Layout**, place the **Energy** tile and choose its sensors in the tile's settings:\n   - **Grid power** (needed): your meter's power now in W or kW, positive while power comes from the grid and\n     negative while it goes back. A meter that counts the other way round: switch on **Invert the grid**. A kWh\n     counter does not work here; the tile says so.\n   - **Solar power**: what the panels make now.\n   - **House power**: what the house uses now, if you have such a sensor. Without it the house is grid + solar.\n   - **Solar coverage**: a sensor in % if you have one; without it the share is worked out from solar and the house.\n   - **Solar today**, **Grid today**: today's energy in kWh, for the day so far.\n   - **Forecast today**: today's solar forecast in kWh (Forecast.Solar, Solcast).\n   - **Battery power**: the battery's power now in W or kW, positive while it discharges, negative while it charges.\n     Turn on **Invert the battery** if your sensor counts charging as positive.\n   - **Battery charge**: the battery's state of charge in %.\n\n   Leave empty what you do not have. Another choice needs no new build: the tile shows it at once.\n\n## Good to know\n\n- Without a **House power** sensor the house's use is grid + solar + battery (what the battery gives, less what it\n  takes). With one, that sensor's value is used as it is.\n- With a battery the tile shows a line such as \"Battery 64 % · charging 450 W\" where there is room; a tall tile\n  (such as 2x4) has room for everything.\n- W and kW, Wh and kWh are both understood: the plugin reads each sensor's unit.\n- From 2.0.0 the sensors are chosen per tile, not under **When building**: after the update, choose them again in\n  the tile's settings.\n\n## A hobby project\n\nThis plugin is a private, non-commercial hobby project. I build and maintain it in my spare time and share it\nfree of charge as open source under the [MIT License](LICENSE). It is free and will stay free: there is no paid\nversion, no paid feature and no paid support.\n\nBug reports and ideas are welcome, but please keep in mind:\n\n- There is no support and no guaranteed response time. I answer when I find the time, which can take days or weeks.\n- Not every request gets built. I add what fits the plugin and what I can keep working over time.\n- Pull requests are welcome; for a larger change, open an issue first so we can agree on the way.\n\n### No warranty, no liability\n\nThe plugin is provided \"as is\", without any warranty and without guaranteed support, updates or fixes. You use it at\nyour own risk. To the extent permitted by law, I accept no liability for any damage or data loss resulting from its\nuse. The full terms are in the [MIT License](LICENSE).\n\n### Buy me a coffee\n\nIf the plugin is useful to you and you would like to say thanks, you are welcome to buy me a coffee. A donation is\nentirely voluntary: it is a thank-you, not a payment. It does not buy support, features, a response time or any other\nservice, and the plugin stays exactly the same for everyone, whether they donate or not.\n\n[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=hflocki&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/hflocki)\n\n☕ [buymeacoffee.com/hflocki](https://www.buymeacoffee.com/hflocki)\n"
+    "en": "# Energy flow\n\nElectricity at home with solar panels on one tile, in the spirit of Home Assistant's energy dashboard.\n\n**The tile** shows the sun, the house and the grid side by side: what the panels make now, what the house uses, and\nwhat comes from the grid or goes back to it. Arrows show where the power flows; a circle takes its colour while power\nflows there (amber for the sun, blue for power from the grid, green for power to it). Under them, when there is room:\n\n- a bar of the house's use, amber as far as the sun covers it, blue for the rest (\"Solar covers 46 %\");\n- the day so far (\"Today: solar 3.4 kWh · from the grid 5.2 kWh\");\n- what the panels made against today's forecast, as a bar.\n\nIt fits any size from 1 x 1 to 6 x 3: on a narrow tile it shows the grid and, under it, the sun. Each part shows\nonly while there is room for it and a sensor for it. **A tap** opens a card: at the left the flow as in Home Assistant's energy card, the sun above, the grid and the\nhouse below, joined by lines that take their colour and a dot where power flows; at the right every chosen sensor in\na row of its own (grid, solar, house, coverage, solar today, forecast with how much of it is made, grid today).\n\n## Set up\n\n1. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen and build it once.\n2. In **Layout**, place the **Energy** tile and choose its sensors in the tile's settings:\n   - **Grid power** (needed): your meter's power now in W or kW, positive while power comes from the grid and\n     negative while it goes back. A meter that counts the other way round: switch on **Invert the grid**. A kWh\n     counter does not work here; the tile says so.\n   - **Solar power**: what the panels make now.\n   - **House power**: what the house uses now, if you have such a sensor. Without it the house is grid + solar.\n   - **Solar coverage**: a sensor in % if you have one; without it the share is worked out from solar and the house.\n   - **Solar today**, **Grid today**: today's energy in kWh, for the day so far.\n   - **Forecast today**: today's solar forecast in kWh (Forecast.Solar, Solcast).\n   - **Grid import** and **Grid export**: only for a meter with two separate sensors (for example a three-phase house\n     where one phase exports while the others import). When set they take the place of **Grid power**.\n   - **Battery power**: the battery's power now in W or kW, positive while it discharges, negative while it charges.\n     Turn on **Invert the battery** if your sensor counts charging as positive.\n   - **Battery charge**: the battery's state of charge in %.\n\n   Leave empty what you do not have. Another choice needs no new build: the tile shows it at once.\n\n## Good to know\n\n- Without a **House power** sensor the house's use is grid + solar + battery (what the battery gives, less what it\n  takes). With one, that sensor's value is used as it is.\n- With a battery the tile shows a battery icon and a line such as \"64 % · charging 450 W\" where there is room; a tall tile\n  (such as 2x4) has room for everything.\n- W and kW, Wh and kWh are both understood: the plugin reads each sensor's unit.\n- From 2.0.0 the sensors are chosen per tile, not under **When building**: after the update, choose them again in\n  the tile's settings.\n\n## A hobby project\n\nThis plugin is a private, non-commercial hobby project. I build and maintain it in my spare time and share it\nfree of charge as open source under the [MIT License](LICENSE). It is free and will stay free: there is no paid\nversion, no paid feature and no paid support.\n\nBug reports and ideas are welcome, but please keep in mind:\n\n- There is no support and no guaranteed response time. I answer when I find the time, which can take days or weeks.\n- Not every request gets built. I add what fits the plugin and what I can keep working over time.\n- Pull requests are welcome; for a larger change, open an issue first so we can agree on the way.\n\n### No warranty, no liability\n\nThe plugin is provided \"as is\", without any warranty and without guaranteed support, updates or fixes. You use it at\nyour own risk. To the extent permitted by law, I accept no liability for any damage or data loss resulting from its\nuse. The full terms are in the [MIT License](LICENSE).\n\n### Buy me a coffee\n\nIf the plugin is useful to you and you would like to say thanks, you are welcome to buy me a coffee. A donation is\nentirely voluntary: it is a thank-you, not a payment. It does not buy support, features, a response time or any other\nservice, and the plugin stays exactly the same for everyone, whether they donate or not.\n\n[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=hflocki&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/hflocki)\n\n☕ [buymeacoffee.com/hflocki](https://www.buymeacoffee.com/hflocki)\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 2.1.2\n- On a narrow card the names under the grid and the house each keep to their half and no longer overlap.\n\n## 2.1.1\n- On small screens the card keeps every part inside it: rows not in use are hidden, and the names under the\n  circles stay inside the diagram instead of reaching into the list.\n\n## 2.1.0\n- A battery: its power and its charge can be chosen in the tile's settings. The tile shows a line such as\n  \"Battery 64 % · charging 450 W\", the card a row for each. Without a house sensor the house counts what the battery\n  gives or takes. \"Invert the battery\" for a sensor that counts charging as positive.\n- The tile may be up to 4 rows high (such as 2x4).\n\n## 2.0.0\n- The sensors are chosen in the tile's settings instead of when building, and every one but the grid's power may stay\n  empty. Another choice shows at once, without a new build. After the update, choose them again on each tile.\n- A sensor for the house's power: with it the house and the solar coverage count a battery too.\n- The tile says why it shows nothing: no grid sensor chosen, no value from it, or a kWh counter chosen as the grid\n  power.\n- Thanks to @Nokius for the first fix of the coverage field.\n\n## 1.1.4\n- On a small card the rings choose a font and icon that fit, and leave out the day where it does not fit.\n- Each value in the list is as wide as it is; the names take the rest, smaller on a narrow list.\n\n## 1.1.3\n- Each sensor has its own default entity, and the picture on the Plugins page shows the plugin with values.\n\n## 1.1.2\n- On the card, the names under the circles stay inside the card at its edges.\n\n## 1.1.1\n- The icon sits inside its circle as one part, and an idle circle is lighter, so the grey icon reads in the light look too.\n- Amber and yellow words and icons take the ink on the light look, where they were too faint to read; the dark look keeps its colours.\n- Parts not shown are hidden, so nothing lies outside the tile before the first values arrive.\n\n## 1.1.0\n- The card on a tap: the flow as in Home Assistant's energy card (the sun above, the grid and the house below, lines\n  with a dot where power flows) and every sensor in a row of its own.\n\n## 1.0.0\n- First version: solar, house and grid side by side with the direction of the flow, the share of the house's use the\n  sun covers, and the day so far with the forecast; narrow, the grid and the sun under each other.\n"
+    "en": "# Changelog\n\n## 2.3.0\n- Grid import and grid export can come from two separate sensors, for a house whose phases are not netted and that\n  takes from and gives to the grid at once. The house counts import less export; the card lists both. Without them\n  everything works as before, the settings you have stay as they are.\n- Needs plugin API 0.26 (Tessera firmware from that API on) for the extra settings.\n\n## 2.2.0\n- The tile's battery line starts with a battery icon that shows the charge in steps of ten (and a plug while it\n  charges) instead of the word \"Battery\", so it is shorter: \"64 % · charging 450 W\".\n\n## 2.1.2\n- On a narrow card the names under the grid and the house each keep to their half and no longer overlap.\n\n## 2.1.1\n- On small screens the card keeps every part inside it: rows not in use are hidden, and the names under the\n  circles stay inside the diagram instead of reaching into the list.\n\n## 2.1.0\n- A battery: its power and its charge can be chosen in the tile's settings. The tile shows a line such as\n  \"Battery 64 % · charging 450 W\", the card a row for each. Without a house sensor the house counts what the battery\n  gives or takes. \"Invert the battery\" for a sensor that counts charging as positive.\n- The tile may be up to 4 rows high (such as 2x4).\n\n## 2.0.0\n- The sensors are chosen in the tile's settings instead of when building, and every one but the grid's power may stay\n  empty. Another choice shows at once, without a new build. After the update, choose them again on each tile.\n- A sensor for the house's power: with it the house and the solar coverage count a battery too.\n- The tile says why it shows nothing: no grid sensor chosen, no value from it, or a kWh counter chosen as the grid\n  power.\n- Thanks to @Nokius for the first fix of the coverage field.\n\n## 1.1.4\n- On a small card the rings choose a font and icon that fit, and leave out the day where it does not fit.\n- Each value in the list is as wide as it is; the names take the rest, smaller on a narrow list.\n\n## 1.1.3\n- Each sensor has its own default entity, and the picture on the Plugins page shows the plugin with values.\n\n## 1.1.2\n- On the card, the names under the circles stay inside the card at its edges.\n\n## 1.1.1\n- The icon sits inside its circle as one part, and an idle circle is lighter, so the grey icon reads in the light look too.\n- Amber and yellow words and icons take the ink on the light look, where they were too faint to read; the dark look keeps its colours.\n- Parts not shown are hidden, so nothing lies outside the tile before the first values arrive.\n\n## 1.1.0\n- The card on a tap: the flow as in Home Assistant's energy card (the sun above, the grid and the house below, lines\n  with a dot where power flows) and every sensor in a row of its own.\n\n## 1.0.0\n- First version: solar, house and grid side by side with the direction of the flow, the share of the house's use the\n  sun covers, and the day so far with the forecast; narrow, the grid and the sun under each other.\n"
    },
    "image": "store.png"
   },
